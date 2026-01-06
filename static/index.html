@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thickness Probe</title>
+    <link rel="stylesheet" href="/static/style.css?v=2">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="logo">Thickness<span>Probe</span></div>
+            <div class="status-bar">
+                <div id="status-connection" class="status-item disconnected">Disconnected</div>
+                <div id="status-calibration" class="status-item">Uncalibrated</div>
+                <div id="status-exposure" class="status-item">Exp: -- ms</div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Left Panel: Visualization (Large Graph) -->
+            <div class="panel viz-panel">
+                <div class="chart-container">
+                    <canvas id="mainChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Right Panel: Controls & Results -->
+            <div class="panel controls-panel">
+
+                <!-- Step 1: Connect -->
+                <div class="step-group" id="step-connect">
+                    <h3>1. Connection</h3>
+                    <button id="btn-connect" class="primary-btn">Connect Probe</button>
+                </div>
+
+                <!-- Step 2: Setup -->
+                <div class="step-group disabled" id="step-setup">
+                    <h3>2. Setup</h3>
+                    <button id="btn-optimize" class="secondary-btn">Run Auto-Exposure</button>
+                </div>
+
+                <!-- Step 3: Calibration -->
+                <div class="step-group disabled" id="step-calibration">
+                    <h3>3. Calibration</h3>
+                    <div class="btn-row">
+                        <button id="btn-base" class="action-btn">1. Uncoated</button>
+                        <button id="btn-std" class="action-btn">2. Standard</button>
+                        <button id="btn-dark" class="action-btn">3. Dark</button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Measure -->
+                <div class="step-group disabled" id="step-measure">
+                    <h3>4. Measurement</h3>
+                    <button id="btn-measure" class="primary-btn pulse">Measure Sample</button>
+                    <div
+                        style="margin-top: 0.5rem; display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: var(--text-secondary);">
+                        <input type="checkbox" id="live-mode">
+                        <label for="live-mode">Live View</label>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div class="result-section hidden" id="result-section">
+                    <div class="result-label">Calculated Thickness</div>
+                    <div class="result-value" id="res-thickness">-- nm</div>
+                    <div class="result-meta">
+                        <span>MSE: <span id="res-mse">--</span></span>
+                        <span>Peak: <span id="res-peak">--</span></span>
+                    </div>
+                    <div id="res-warning" class="result-warning hidden"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Template -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+            <h3 id="modal-title">Instruction</h3>
+            <p id="modal-text">Please follow the instruction.</p>
+            <div class="modal-actions">
+                <button id="modal-btn-cancel" class="secondary-btn">Cancel</button>
+                <button id="modal-btn-ok" class="primary-btn">Start Step</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js?v=4"></script>
+</body>
+
+</html>
